@@ -157,7 +157,7 @@ async function update(req, res) {
 async function remove(req, res) {
   const { id } = req.params;
   try {
-    await pool.query('UPDATE products SET deleted = true, active = false WHERE id = $1', [id]);
+    await pool.query(`UPDATE products SET deleted = true, active = false, slug = slug || '-deleted-' || id WHERE id = $1`, [id]);
     res.json({ message: 'Producto eliminado' });
   } catch (err) {
     console.error(err);
